@@ -18,7 +18,7 @@ Where $w_i$ represents the weight (i.e., the relevance) of input $x_i$ and $b$ i
 
 $$ z(x) = wx + b$$
 
-Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive or negative. Observe this simple liner equation. It is the equation of a **straight line** with slope $w$ and offset $b$. Now, let's assume that the perceptron must fire when $z(x) > 0$; this means that:
+Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive or negative. Observe this simple liner equation. It is the equation of a **straight line** with slope $w$ and offset $b$. Both weights and biases are real number defined in $[-1, +1]$. Now, let's assume that the perceptron must fire when $z(x) > 0$; this means that:
 
 $$ wx + b > 0 \longrightarrow wx > b$$
 
@@ -38,13 +38,13 @@ Observe that the network is completely connected, namely, each neuron of a given
 
 Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
 
-Auer, Burgsteiner and Maas have demonstrated in [this paper](https://web.archive.org/web/20110706095227/http://www.igi.tugraz.at/harry/psfiles/biopdelta-07.pdf) that networks of perceptrons whose output values fall in the range $[-1, +1]$ can approximate any continuous function and are hence suitable to solve problems of any complexity.
-
-Thus, in reality, in many practical cases, the neurons of an artificial neural network are continuously firing output real values $y \in [-1, +1]$. This behaviour is accomplished using an activation function. The goals of an activation function are:
-1. transform the network into a non linear network.
+The goals of an activation function are:
+1. transform the network into a non linear network suitable for solving problems of any complexity.
 2. scale the values of $z(x_1, x_2, \ldots, x_n)$ either in the range $[0, 1]$ or $[-1, +1]$ depending on the specific application.
 
 ## The self parking car brain
 The neural network that controls the behaviour of the self-parking car is very simple. It a simple **feedforward** network with three layers. In such networks the connections between nodes do not form a cycle. the flow of information occurs in the forward direction (i.e., from input to output). The input is used to calculate some intermediate function in the hidden layer, which is then used to calculate an output.
 
 In our specific case the input layer has eight input nodes corresponding the Lidar detection at $0^{\circ}, 45^{\circ}, 90^{\circ}, 135^{\circ}, 180^{\circ}, 225^{\circ}, 270^{\circ}$ and $315^{\circ}$. For the sake of simplicity, the hidden layer has only six nodes, whereas the output layer has four nodes, corresponding to forward, backward, left and right directions.
+
+The activation function is a simple step function that sets the output to 0 if the weighted sum of all the inputs is below the threshold; otherwise it sets the output to 1.
