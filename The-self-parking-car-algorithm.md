@@ -42,6 +42,8 @@ A car is connected to the sensors in the constructor of the `Car` class:
 ```
 
 ## Providing the car with a brain
+At this point, the car can move and sense the environment to detect an obstacle but it has yet no "brain" that allows it to act autonomously.
 
+The brain of the car is a simple feedforward artificial neural network with a single perceptron layer.
 
 ## Genetic algorithm 
