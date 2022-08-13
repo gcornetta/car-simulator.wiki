@@ -6,7 +6,7 @@ Neural networks can be considered *bio-inspired* networks whose elements mimic t
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron2.png" alt="A biological neuron" width="70%">
 </div>
-Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological neuron accumulates all this information and charges itself at a given potential. If this potential is above a certain threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an <b>artificial neuron</b> (also known as _perceptron_) is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
+Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological neuron accumulates all this information and charges itself at a given potential. If this potential is above a certain threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an <b>artificial neuron</b> (also known as <I>perceptron</i>) is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron3.png" alt="An artificial neuron" width="50%">
 </div>
@@ -14,4 +14,8 @@ In its, simplest configuration, the nucleus implements a linear transfer functio
 
 $$ z(x_1, x_2, \ldots, x_n) = \sum_{i=1}^nw_ix_i + b$$
 
-Now, consider this equation for the elementary case of 
+Where $w_i$ represents the weight (i.e., the relevance) of input $x_i$ and $b$ is the bias of the neuron. Now, consider this equation for the elementary case of a one-input perceptron. The transfer function reduce to:
+
+$$ z(x) = wx + b$$
+
+Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive or negative. Observe this simple liner equation. It is the equation of a **straight line**.
