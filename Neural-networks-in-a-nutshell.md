@@ -34,4 +34,9 @@ In its simplest configuration, an artificial neural network is made by three lay
 
 Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
 
-Auer, Burgestein and Maas have demonstrated in [this paper](https://web.archive.org/web/20110706095227/http://www.igi.tugraz.at/harry/psfiles/biopdelta-07.pdf)
+Auer, Burgsteiner and Maas have demonstrated in [this paper](https://web.archive.org/web/20110706095227/http://www.igi.tugraz.at/harry/psfiles/biopdelta-07.pdf) that networks of perceptrons whose output values fall in the range $[-1, +1]$ can approximate any continuous function and are hence suitable to solve problems of any complexity.
+
+Thus, in reality, in many practical cases, the neurons of an artificial neural network are continuously firing output real values $y \in [-1, +1]$. This behaviour is accomplished using an activation function. The goals of an activation function are:
+1. transform the network into a non linear network.
+2. scale the values of $z(x_1, x_2, \ldots, x_n)$ either in the range $[0, 1]$ or [-1, +1] depending on the specific application.
+
