@@ -6,10 +6,12 @@ Neural networks can be considered *bio-inspired* networks whose elements mimic t
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron2.png" alt="A biological neuron" width="70%">
 </div>
-Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological neuron accumulates all this information and charges itself at a given potential. If this potential is above a certain threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an <b>artificial neuron</b> is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
+Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological neuron accumulates all this information and charges itself at a given potential. If this potential is above a certain threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an <b>artificial neuron</b> (also known as _perceptron_) is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron3.png" alt="An artificial neuron" width="50%">
 </div>
 In its, simplest configuration, the nucleus implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$ of the inputs $x_1, \ldots, x_n$:
 
-$$ z(x_1, x_2, \ldots, x_n) = \sum_{i=1}^nx_iw_i + b$$
+$$ z(x_1, x_2, \ldots, x_n) = \sum_{i=1}^nw_ix_i + b$$
+
+Now, consider this equation for the elementary case of 
