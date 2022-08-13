@@ -10,3 +10,4 @@ Sensory organs transform external stimuli (i.e., the information) into electrici
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron3.png" alt="An artificial neuron" width="50%">
 </div>
+In its, simplest configuration, the nucleus implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$
