@@ -4,7 +4,7 @@ Neural networks can be considered *bio-inspired* networks whose elements mimic t
 2. The **nucleus** where the information processing happens.
 3. The **axons**, namely the output connections with other neighbouring neurons. 
 
-<img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron2.png" alt="A biological neuron" width="50%">
+<img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron2.png" alt="A biological neuron" width="70%">
 
 Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological accumulates all this information and charges itself at a given potential. If this potential is above a given threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an **artificial neuron** is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
 
