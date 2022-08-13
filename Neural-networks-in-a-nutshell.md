@@ -18,4 +18,8 @@ Where $w_i$ represents the weight (i.e., the relevance) of input $x_i$ and $b$ i
 
 $$ z(x) = wx + b$$
 
-Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive or negative. Observe this simple liner equation. It is the equation of a **straight line**.
+Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive or negative. Observe this simple liner equation. It is the equation of a **straight line** with slope $w$ and offset $b$. Now, let's assume that the perceptron must fire when $z(x) > 0$; this means that:
+
+$$ wx + b > 0 \LongRightArrow wx > b$$
+
+Note that I don't write $-b$ because the bias is an arbitrary constant and can be either positive or negative. Hence, the neuron fires when the weighted inputs is above the bias $b$ (i.e. the *threshold value*).
