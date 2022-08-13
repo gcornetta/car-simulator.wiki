@@ -15,6 +15,15 @@ The `Car` class is connected to the controls in the constructor if the `controlT
 40     this.controls = new Controls(controlType) 
 ```
 
+The position of the car on the screen is updated by the `update()` method, The position of the car is updated only if the car is not damaged:
+
+```
+63        if(!this.damaged) {
+64            this.#move()                                            // update car position
+65            this.polygon=this.#createPolygon()                      // polygon attribute associated to car
+66            this.damaged=this.#assessDamage(roadBorders, parked)    // check if car is damaged
+67        }
+```
 
 ## Providing the car with perception
 
