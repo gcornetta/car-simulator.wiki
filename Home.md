@@ -1,5 +1,5 @@
 ## Car Simulator Wiki
-The **Car Simulator** is an Node.js Electron application derived from [this](https://www.freecodecamp.org/news/self-driving-car-javascript/) by Radu Mariescu-Istodor on **self driving car**. However, this simulator has been slightly modified to implement **sel parking** rather than self driving.
+The **Car Simulator** is an Node.js Electron application derived from [this tutorial](https://www.freecodecamp.org/news/self-driving-car-javascript/) by Radu Mariescu-Istodor on **self driving car**. However, this simulator has been slightly modified to implement **sel parking** rather than self driving.
 
 ## Car Simulator roadmap
 1. improve the car fitness function.
