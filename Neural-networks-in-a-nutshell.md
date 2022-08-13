@@ -23,3 +23,10 @@ Where $b$ (i.e., the bias) is an arbitrary constant that can be either positive 
 $$ wx + b > 0 \longrightarrow wx > b$$
 
 Note that I don't write $-b$ because the bias is an arbitrary constant and can be either positive or negative. Hence, the neuron fires when the weighted inputs is above the bias $b$ (i.e. the *threshold value*).
+
+If the perceptron has two inputs the transfer function $z$ is the equation of a plane. In the general case of $n$ inputs (with $n \ge 3$), $z$ represent an _hyperplane_ in an n-dimensional space.
+
+It is possible to combine several neurons into many layer to implement complex networks as depicted in the figure, forming an **Artificial Neural Network** (ANN).
+<div align="center">
+<img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron4.png" alt="An artificial neural network" width="50%">
+</div>
