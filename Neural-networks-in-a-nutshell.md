@@ -47,4 +47,4 @@ Thus, in reality, in many practical cases, the neurons of an artificial neural n
 ## The self parking car brain
 The neural network that controls the behaviour of the self-parking car is very simple. It a simple **feedforward** network with three layers. In such networks the connections between nodes do not form a cycle. the flow of information occurs in the forward direction (i.e., from input to output). The input is used to calculate some intermediate function in the hidden layer, which is then used to calculate an output.
 
-In our specific case the input layer has eight nodes corresponding the Lidar detection at $0^\smallo, 45$ 
+In our specific case the input layer has eight input nodes corresponding the Lidar detection at $0^{\circ}, 45^{\circ}, 90^{\circ}, 135^{\circ}, 180^{\circ}, 225^{\circ}, 270^{\circ}$ and $315^{\circ}$. For the sake of simplicity, the hidden layer has only six nodes, whereas the output layer has four nodes, corresponding to forward, backward, left and right directions.
