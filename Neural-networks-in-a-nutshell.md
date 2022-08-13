@@ -30,7 +30,11 @@ It is possible to combine several neurons into many layers to implement complex 
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron4.png" alt="An artificial neural network" width="50%">
 </div>
-In its simplest configuration, an artificial neural network is made by three layers: the input layer, the hidden layer, and the output layer. Observe that the network is completely connected, namely, each neuron of a given level is connected to all the neurons of the next level. This is not true in biological neural networks; however we can simulate the behaviour of a biological network assigning a low or zero weight to those connections that are not relevant.
+In its simplest configuration, an artificial neural network is made by three layers: the input layer, the hidden layer, and the output layer. More complex networks may have several hidden layers. The input layer takes raw input from the environment. No computation is performed at this layer. Nodes here just pass on the information (_features_) to the hidden layer. As the name suggests, the nodes of the hidden layer are not exposed. This layer performs the computations on the features entered through the input layer and transfers the result to the output layer. Finally, the output layer brings the information learned through the hidden layer and delivers the final value as a result.
+
+All hidden layers usually use the same activation function. However, the output layer will typically use a different activation function from the hidden layers. The choice usually depends on the application.
+
+Observe that the network is completely connected, namely, each neuron of a given level is connected to all the neurons of the next level. This is not true in biological neural networks; however we can simulate the behaviour of a biological network assigning a low or zero weight to those connections that are not relevant.
 
 Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
 
@@ -38,5 +42,5 @@ Auer, Burgsteiner and Maas have demonstrated in [this paper](https://web.archive
 
 Thus, in reality, in many practical cases, the neurons of an artificial neural network are continuously firing output real values $y \in [-1, +1]$. This behaviour is accomplished using an activation function. The goals of an activation function are:
 1. transform the network into a non linear network.
-2. scale the values of $z(x_1, x_2, \ldots, x_n)$ either in the range $[0, 1]$ or [-1, +1] depending on the specific application.
+2. scale the values of $z(x_1, x_2, \ldots, x_n)$ either in the range $[0, 1]$ or $[-1, +1]$ depending on the specific application.
 
