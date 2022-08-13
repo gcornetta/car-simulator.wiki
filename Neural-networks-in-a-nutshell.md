@@ -44,3 +44,7 @@ Thus, in reality, in many practical cases, the neurons of an artificial neural n
 1. transform the network into a non linear network.
 2. scale the values of $z(x_1, x_2, \ldots, x_n)$ either in the range $[0, 1]$ or $[-1, +1]$ depending on the specific application.
 
+## The self parking car brain
+The neural network that controls the behaviour of the self-parking car is very simple. It a simple **feedforward** network with three layers. In such networks the connections between nodes do not form a cycle. the flow of information occurs in the forward direction (i.e., from input to output). The input is used to calculate some intermediate function in the hidden layer, which is then used to calculate an output.
+
+In our specific case the input layer has eight nodes corresponding the Lidar detection at $0^\smallo, 45$ 
