@@ -25,8 +25,21 @@ The position of the car on the screen is updated by the `update()` method, The p
 67        }
 ```
 
-## Providing the car with perception
+The private method `#move()` updates the car position according to the value of the controls accessible to the `controls` property.
 
+## Providing the car with perception
+Car perception is implemented in the `Sensor` class. This class provide methods to draw and update sensor rays and to read the distance from an object or from the sides of the road.
+
+A car is connected to the sensors in the constructor of the `Car` class:
+
+```
+33       if (controlType !== 'DUMMY') {
+34            this.sensor=new Sensor(this)                             // reference to car sensor
+35            this.brain=new NeuralNetwork(                            // creates the brain for the car
+36                [this.sensor.rayCount,6,4]
+37            )
+38        }
+```
 
 ## Providing the car with a brain
 
