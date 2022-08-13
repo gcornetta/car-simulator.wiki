@@ -32,4 +32,6 @@ It is possible to combine several neurons into many layers to implement complex 
 </div>
 In its simplest configuration, an artificial neural network is made by three layers: the input layer, the hidden layer, and the output layer. Observe that the network is completely connected, namely, each neuron of a given level is connected to all the neurons of the next level. This is not true in biological neural networks; however we can simulate the behaviour of a biological network assigning a low or zero weight to those connections that are not relevant.
 
-Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldors, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
+Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldots, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
+
+Auer, Burgestein and Maas have demonstrated in [this paper](https://web.archive.org/web/20110706095227/http://www.igi.tugraz.at/harry/psfiles/biopdelta-07.pdf)
