@@ -7,4 +7,6 @@ Neural networks can be considered *bio-inspired* networks whose elements mimic t
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron2.png" alt="A biological neuron" width="70%">
 </div>
 Sensory organs transform external stimuli (i.e., the information) into electricity. Now, a biological neuron accumulates all this information and charges itself at a given potential. If this potential is above a certain threshold, the information is considered relevant and the neuron fires and transmits the information (in the form of electrical stimulus) to its neighbours. Similarly, an **artificial neuron** is a mathematical abstraction of its biological counterpart and has several inputs, a nucleus and an output.
-<img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron3.png" alt="An artificial neuron" style="width:50%;align="center"">
+<div align="center">
+<img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron3.png" alt="An artificial neuron" width="50%">
+</div>
