@@ -26,7 +26,10 @@ Note that I don't write $-b$ because the bias is an arbitrary constant and can b
 
 If the perceptron has two inputs the transfer function $z$ is the equation of a plane. In the general case of $n$ inputs (with $n \ge 3$), $z$ represent an _hyperplane_ in an n-dimensional space.
 
-It is possible to combine several neurons into many layer to implement complex networks as depicted in the figure, forming an **Artificial Neural Network** (ANN).
+It is possible to combine several neurons into many layers to implement complex networks as depicted in the figure, forming an **Artificial Neural Network** (ANN).
 <div align="center">
 <img src="https://github.com/gcornetta/self-parking-car/blob/main/figures/neuron4.png" alt="An artificial neural network" width="50%">
 </div>
+In its simplest configuration, an artificial neural network is made by three layers: the input layer, the hidden layer, and the output layer. Observe that the network is completely connected, namely, each neuron of a given level is connected to all the neurons of the next level. This is not true in biological neural networks; however we can simulate the behaviour of a biological network assigning a low or zero weight to those connections that are not relevant.
+
+Now, if each neuron implements a linear transfer function $z(x_1, x_2, \ldors, x_n)$, the artificial neural network obtained combining several levels will implement still a linear function. This means that such a network could be used only to solve simple linear regression problems. To overcome this limitation, a perceptron has also an **activation function** $y = f(z)$.
