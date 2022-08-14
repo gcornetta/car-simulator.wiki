@@ -126,17 +126,17 @@ Function `generateCars()` is defined in `main.js` as follows:
 ```
 56    function generateCars (N) {
 57        const cars = []
-
-58        for (let i=1; i<=N; i++) {
-59            /** 
-60             * create car instance at (x, y, w, h)
-61             * (x, y): car position on canvas (x is the center of lane #1)
-62             * (w, h): car width and height in pixels
-63             */
-64            cars.push(new Car(road.getLaneCenter(1), 100, 30, 50, 'AI'))
-65        }
-66        return cars
-67    }
+58
+59        for (let i=1; i<=N; i++) {
+60            /** 
+61             * create car instance at (x, y, w, h)
+62             * (x, y): car position on canvas (x is the center of lane #1)
+63             * (w, h): car width and height in pixels
+64             */
+65            cars.push(new Car(road.getLaneCenter(1), 100, 30, 50, 'AI'))
+66        }
+67        return cars
+68    }
 ```
 
 It is assumed that `cars[0]` (i.e., the first car of our population) is the best one:
