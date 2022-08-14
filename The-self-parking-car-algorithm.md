@@ -161,3 +161,10 @@ So far the iteration process is not automatic. After each simulation, the user m
 
 Note that initially (code not shown). The algorithm tries to fetch from _localStorage_ the best brain and if the database is empty sets the best brain to a default value.
 
+The best car is updated in the `animate()`function (namely, the function used to animate the cars in the HTML canvas):
+
+```
+83    bestCar = cars.find(
+84        c => c.fitness === Math.max(...cars.map(c=>c.fitness))
+85    )
+```
