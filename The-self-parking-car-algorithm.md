@@ -156,7 +156,7 @@ So far the iteration process is not automatic. After each simulation, the user m
 40                NeuralNetwork.mutate(cars[i].brain, Number(document.getElementById('mutationAmount').value)) // mutate
 41            }
 42        }
-43.   }
+43    }
 ```
 
 Note that initially (code not shown). The algorithm tries to fetch from _localStorage_ the best brain and if the database is empty sets the best brain to a default value.
