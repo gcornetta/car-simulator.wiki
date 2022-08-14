@@ -103,4 +103,13 @@ $$ fitness = \frac{1}{loss + 1} - 0.05 \times penalty $$
 
 Observe that I add $+1$ to the loss to avoid divisions by zeros because ideally (for the ideal car) the loss function can be $0$. Also, the penalty is multiplied by a _damping factor_ of $0.05$ (i.e., a model _hyperparameter_) to avoid the possibility of having a negative fitness if the penalty is too big.
    
-## Genetic algorithm 
+## Genetic algorithm
+Now, the car can move, can sense the environment and has a brain to make autonomous decisions and to detect if the decision was either good or bad. But, how can the car learn? Namely, how can the car correctly configure its brain to perform the correct action for a given sensors input?
+
+Learning is equivalent to compute the neural network weights and biases that lead to the fittest model (i.e., the best parking). Normally, a machine learning model is trained using a training dataset relative to a known behaviour, but that is not the case. When no training dataset is available a **genetic algorithm** must be used.
+
+The idea is very simple and the implementation goes through the following steps:
+1. first an initial population of cars with random brains is created. If the population is sufficiently high, with luck we could have also generated the best car.
+2. if the fitnesses of the generated cars are not high enough, the best car (with the highest fitness) is used to evolve and create a new generation of cars. The evolution is implemented through a mutation process in which a given percentage of weights and biases (this is another model _hyperparameter_) are randomly changed to create a new brain.
+
+The algorithm iterates several times through step 2 until a satisfactory solution is reached.
