@@ -1,3 +1,3 @@
 [Home](https://github.com/gcornetta/car-simulator/wiki)
 
-[APIs](https://github.com/gcornetta/RPLidar/wiki/APIs)
+[Neural networks in a nutshell](https://github.com/gcornetta/car-simulator/wiki/Neural-networks-in-a-nutshell)
