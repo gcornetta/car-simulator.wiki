@@ -97,9 +97,10 @@ The _loss_ is used to calculate the car _fitness_ as follows:
 94    this.fitness = (1 /(this.loss + 1)) - (penalty * 0.05)
 ```
 
-Namely, the _fitness_ is inversely proportional to the car loss:
+Namely, the _fitness_ is inversely proportional to the car _loss_:
 
 $$ fitness = \frac{1}{loss + 1} - 0.05 \times penalty $$
 
-  
+Observe that I add $+1$ to the loss to avoid divisions by zeros because ideally (for the ideal car) the loss function can be $0$. Also, the penalty is multiplied by a _damping factor_ of $0.05$ (i.e., a model _hyperparameter_) to avoid the possibility of having a negative fitness if the penalty is too big.
+   
 ## Genetic algorithm 
