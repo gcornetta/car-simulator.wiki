@@ -90,5 +90,16 @@ The car has to decide if the decision made are correct. This is accomplished by 
 87      penalty = 0
 88    }
 ```
- 
+
+The _loss_ is used to calculate the car _fitness_ as follows:
+
+```
+94    this.fitness = (1 /(this.loss + 1)) - (penalty * 0.05)
+```
+
+Namely, the _fitness_ is inversely proportional to the car loss:
+
+$$ fitness = \frac{1}{loss + 1} - 0.05 \times penalty $$
+
+  
 ## Genetic algorithm 
