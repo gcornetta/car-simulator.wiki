@@ -113,3 +113,33 @@ The idea is very simple and the implementation goes through the following steps:
 2. if the fitnesses of the generated cars are not high enough, the best car (with the highest fitness) is used to evolve and create a new generation of cars. The evolution is implemented through a mutation process in which a given percentage of weights and biases (this is another model _hyperparameter_) are randomly changed to create a new brain.
 
 The algorithm iterates several times through step 2 until a satisfactory solution is reached.
+
+The genetic algorithm is implemented in the `main.js` file in the simulator folder (not the `main.js` file of the `Electron` application). First a population of cars is generated:
+
+```
+25    const N = 300                // 300 cars generated
+26    const cars = generateCars(N)
+```
+
+It is assumed that `cars[0]` (i.e., the first car of our population) is the best one:
+
+```
+28    let bestCar=cars[0]
+````
+
+So far the iteration process is not automatic. After each simulation, the user may decide whether saving or not the generated brain in the **browser localStorage**. Thus the algorithm tries to retrieve the best brain generated so far from the _localStorage_:
+
+```
+35    if (window.localStorage.getItem('bestBrain')) {
+36        for (let i=0;i<cars.length;i++){
+37            cars[i].brain=JSON.parse (
+38                window.localStorage.getItem('bestBrain'))
+39            if(i!=0) {                                                                                       //if not the best car
+40                NeuralNetwork.mutate(cars[i].brain, Number(document.getElementById('mutationAmount').value)) // mutate
+41            }
+42        }
+43.   }
+```
+
+Note that initially (code not shown). The algorithm tries to fetch from _localStorage_ the best brain and if the database is empty sets the best brain to a default value.
+
