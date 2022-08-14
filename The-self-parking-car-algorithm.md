@@ -121,11 +121,29 @@ The genetic algorithm is implemented in the `main.js` file in the simulator fold
 26    const cars = generateCars(N)
 ```
 
+Function `generateCars()` is defined in `main.js` as follows:
+
+```
+56    function generateCars (N) {
+57        const cars = []
+
+58        for (let i=1; i<=N; i++) {
+59            /** 
+60             * create car instance at (x, y, w, h)
+61             * (x, y): car position on canvas (x is the center of lane #1)
+62             * (w, h): car width and height in pixels
+63             */
+64            cars.push(new Car(road.getLaneCenter(1), 100, 30, 50, 'AI'))
+65        }
+66        return cars
+67    }
+```
+
 It is assumed that `cars[0]` (i.e., the first car of our population) is the best one:
 
 ```
 28    let bestCar=cars[0]
-````
+```
 
 So far the iteration process is not automatic. After each simulation, the user may decide whether saving or not the generated brain in the **browser localStorage**. Thus the algorithm tries to retrieve the best brain generated so far from the _localStorage_:
 
