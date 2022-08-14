@@ -34,16 +34,61 @@ A car is connected to the sensors in the constructor of the `Car` class:
 
 ```
 33       if (controlType !== 'DUMMY') {
-34            this.sensor=new Sensor(this)                             // reference to car sensor
-35            this.brain=new NeuralNetwork(                            // creates the brain for the car
+34            this.sensor=new Sensor(this)         // reference to car sensor
+35            this.brain=new NeuralNetwork(        // creates the brain for the car
 36                [this.sensor.rayCount,6,4]
 37            )
 38        }
 ```
 
 ## Providing the car with a brain
-At this point, the car can move and sense the environment to detect an obstacle but it has yet no "brain" that allows it to act autonomously.
+At this point, the car can move and sense the environment to detect an obstacle but it has yet no "brain" that allows it to act autonomously. The brain of the car is a simple feedforward artificial neural network with a single perceptron layer.
 
-The brain of the car is a simple feedforward artificial neural network with a single perceptron layer.
+A car object can be either _parked_ or _moving_ looking for a parking spot. The cars looking for a parking spot are controlled by the _brain_ (i.e., the neural network). This is accomplished during the construction of the `Car` object:
 
+```
+30     this.useBrain = controlType === 'AI'
+```
+
+and 
+
+```
+35     this.brain=new NeuralNetwork(          // creates the brain
+36         [this.sensor.rayCount,6,4]
+37       )
+```
+
+Then, in the `update()` method, the car reads the _brain_ outputs:
+
+```
+74     const outputs=NeuralNetwork.feedForward(offsets, this.brain)
+```
+
+Initially, the car move in a straight direction and uses its sensor to find a parking spot. The car starts making autonomous decisions only when it finds a parking spot (`this.spotFound = true`). Only when this happens, the outputs of the neural networks (i.e., the brain) are connected to the car controls.
+
+```
+76    if (this.useBrain && this.spotFound) {
+77         this.controls.forward=outputs[0]
+78         this.controls.left=outputs[1]
+79         this.controls.right=outputs[2]
+80         this.controls.backward=outputs[3]
+```
+
+The car has to decide if the decision made are correct. This is accomplished by computing a _loss function_ equal to the average of the euclidean distances of the car corners from the corresponding corners of the target parking spot. Also a _penalty is computed_ if the next car decision worsens the loss function:
+
+```
+77    if (this.loss && this.loss !== 0) {      // if decisions have already been maken  
+78       const loss = this.loss                // the old loss
+79       this.loss= this.#getLoss()            // the new loss
+80       if (this.loss > loss) {
+81           penalty = this.loss - loss        // bad decision: penalty
+82       } else {
+83           penalty = 0                       // good decision: no penalty
+84       }
+85    } else {
+86      this.loss= this.#getLoss()             // first decision, still no penalty
+87      penalty = 0
+88    }
+```
+ 
 ## Genetic algorithm 
